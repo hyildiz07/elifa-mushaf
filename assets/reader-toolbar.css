@@ -620,3 +620,53 @@ body[data-theme="nahlyildizlari"] #reader .surahHead .sno {
   -webkit-text-fill-color: #172343 !important;
 }
 
+/* Modern light themes: keep the flat reader header and selection bar in the active theme palette instead of Saray cream/navy. */
+body[data-family="modern"]:not([data-dark="1"]) #reader .rtop {
+  background: var(--chrome, var(--surface)) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+body[data-family="modern"]:not([data-dark="1"]) #reader .rtop-head > button,
+body[data-family="modern"]:not([data-dark="1"]) #reader .rtop-head .pagechip,
+body[data-family="modern"]:not([data-dark="1"]) #reader .rtop-head .helpbtn,
+body[data-family="modern"]:not([data-dark="1"]) #reader .rtop-head .back,
+body[data-family="modern"]:not([data-dark="1"]) #reader .rtop-head .recchip,
+body[data-family="modern"]:not([data-dark="1"]) #reader .rtool .ico,
+body[data-family="modern"]:not([data-dark="1"]) #reader .rtool:nth-child(-n+3) .ico,
+body[data-family="modern"]:not([data-dark="1"]) #reader .testtopbtn .ico,
+body[data-family="modern"]:not([data-dark="1"]) #reader .rtool.on .ico,
+body[data-family="modern"]:not([data-dark="1"]) #reader .latbtn.on .ico,
+body[data-family="modern"]:not([data-dark="1"]) #reader .testtopbtn.on .ico {
+  color: var(--navy) !important;
+}
+body[data-family="modern"]:not([data-dark="1"]) #reader .rtool.on .ico,
+body[data-family="modern"]:not([data-dark="1"]) #reader .latbtn.on .ico,
+body[data-family="modern"]:not([data-dark="1"]) #reader .testtopbtn.on .ico {
+  border-bottom-color: var(--pbar2) !important;
+}
+body[data-family="modern"]:not([data-dark="1"]) #reader .rtool .lbl,
+body[data-family="modern"]:not([data-dark="1"]) #reader .rtool.on .lbl {
+  color: var(--muted) !important;
+  -webkit-text-fill-color: var(--muted) !important;
+}
+body[data-family="modern"]:not([data-dark="1"]) #reader .zentab {
+  background: var(--surface) !important;
+  color: var(--navy) !important;
+  border-color: var(--line) !important;
+}
+body[data-family="modern"]:not([data-dark="1"]) #selbar.seltop {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-bottom-color: var(--line) !important;
+}
+body[data-family="modern"]:not([data-dark="1"]) #selbar .selinfo,
+body[data-family="modern"]:not([data-dark="1"]) #selbar .selinfo b,
+body[data-family="modern"]:not([data-dark="1"]) #selbar .selinfo .sub,
+body[data-family="modern"]:not([data-dark="1"]) #selbar .ss .ico,
+body[data-family="modern"]:not([data-dark="1"]) #selbar .ss#selErr .ico,
+body[data-family="modern"]:not([data-dark="1"]) #selbar .ss .lbl,
+body[data-family="modern"]:not([data-dark="1"]) #selbar .ss.x .lbl {
+  color: var(--navy) !important;
+  -webkit-text-fill-color: var(--navy) !important;
+}
+

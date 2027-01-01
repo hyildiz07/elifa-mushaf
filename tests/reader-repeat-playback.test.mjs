@@ -126,14 +126,17 @@ test('reader Combine synchronizes the canonical mode for both saved parts and or
     const handler=html.match(/^\$\('cumuTog'\)\.onclick=\(\)=>\{[\s\S]*?^\};/m)?.[0];
     assert.ok(handler);vm.runInContext(handler,c);vm.runInContext(source('readerRepeatKey'),c);
     c.$('cumuTog').onclick();
-    assert.equal(mode,'cumulative');assert.equal(c.SET.cumu,true);assert.equal(c.readerRepeatKey(),'rep');
+    assert.equal(mode,'cumulative');assert.equal(c.SET.cumu,true);assert.equal(c.SET.repOn,true);assert.equal(c.readerRepeatKey(),'rep');
+    assert.deepEqual([c.SET.rep,c.SET.rangeRep,c.SET.combineRep],[3,3,4],'1+2 enforces minimum 3 repeats');
     c.$('cumuTog').onclick();
-    assert.equal(c.SET.cumu,false);
-    assert.deepEqual(modes,['cumulative',partsActive?'verse':'range']);
-    assert.deepEqual(transitions,modes);
-    assert.equal(c.readerRepeatKey(),partsActive?'rep':'rangeRep');
+    assert.equal(c.SET.cumu,false);assert.equal(c.SET.repOn,true);
+    assert.deepEqual(modes,['cumulative','verse']);
+    assert.deepEqual(transitions,['cumulative','verse']);
+    assert.equal(c.readerRepeatKey(),'rep');
+    c.SET.repOn=false;c.$('cumuTog').onclick();c.SET.repOn=false;c.$('cumuTog').onclick();
+    assert.equal(mode,partsActive?'verse':'range','turning 1+2 off while repeat is off returns to neutral range in reader');
     assert.deepEqual(c.heard,[],'changing the scope queues a transition without starting a second audio source');
-    assert.deepEqual([c.SET.rep,c.SET.rangeRep,c.SET.combineRep],[2,3,4]);
+    assert.deepEqual([c.SET.rep,c.SET.rangeRep,c.SET.combineRep],[3,3,4]);
   }
 });
 test('repeat edits distinguish saved parts from the separate legacy split screen',()=>{

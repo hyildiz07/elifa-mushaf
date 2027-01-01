@@ -11,7 +11,7 @@
    · version.json / duyuru.json / manual-*.json → her zaman ağ öncelikli.
    · Yönlendirilmiş (redirected) navigasyon yanıtı önbelleğe yazılmaz.
    ═══════════════════════════════════════════════════════════════ */
-const VERSION = 'elifa-mushaf-v377-audio-boundaries';
+const VERSION = 'elifa-mushaf-v378-repeat-ux';
 const CACHE   = VERSION;
 
 const CORE = [
@@ -21,6 +21,7 @@ const CORE = [
   './top_logo_hilal.svg', './assets/account.js?v=363', './assets/account.css?v=362',
   './assets/hatim-community.js?v=363', './assets/hatim-community.css?v=362',
   './assets/community-admin.js?v=366', './assets/community-admin.css?v=366',
+  './assets/theme-legibility.css?v=305', './assets/reader-toolbar.css?v=326', './assets/split-toolbar.css?v=1', './assets/home-toolbar.css?v=305',
   './assets/locale.js?v=2', './assets/reader-help.js?v=2', './assets/reader-help-drafts.js?v=1', './assets/reader-help.css?v=1',
   './assets/ui-extra-drafts.js?v=2', './assets/ui-extra.js?v=1',
   './assets/dua-practice.js?v=351', './assets/dua-practice.css?v=351',

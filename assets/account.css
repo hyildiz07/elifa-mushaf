@@ -44,14 +44,14 @@
 #accountDialog button.account-primary,#accountDialog .account-tabs button[aria-pressed=true]{background:var(--ink,#17324a)!important;color:var(--surface,#fffdf7)!important;border-color:var(--ink,#17324a)!important}
 #accountDialog input:not([type=checkbox]):not([type=radio]){background:var(--surface,#fff);color:var(--ink,#17324a);border-color:var(--line,#c4cbd1)}
 #accountDialog .account-muted{color:var(--muted,#596776)}
-body[data-theme="nahlyildizlari"] #accountDialog{background:#11182a;color:#f4f7ff;border-color:#35508a}
-body[data-theme="nahlyildizlari"] #accountDialog .account-head,body[data-theme="nahlyildizlari"] #accountDialog .account-card,body[data-theme="nahlyildizlari"] #accountConflict{background:#17223d;color:#f4f7ff;border-color:#35508a}
-body[data-theme="nahlyildizlari"] #accountDialog button{background:#223456;color:#f4f7ff;border-color:#4a6190}
-body[data-theme="nahlyildizlari"] #accountDialog input:not([type=checkbox]):not([type=radio]){background:#11182a;color:#f4f7ff;border-color:#4a6190}
-body[data-theme="nahlyildizlari"] #accountDialog .account-muted{color:#c7d6ff}
-body[data-theme="nahlyildizlari"] #accountStatus{background:#223456;color:#f4f7ff}
-body[data-theme="nahlyildizlari"] #accountStatus.error{background:#4b2531;color:#ffe1e1}
-body[data-theme="nahlyildizlari"] .homebar .account-home{background:#17223d;color:#f4f7ff;border-color:#4a6190}
+body[data-theme="nahlyildizlari"] #accountDialog,body[data-theme="saraygece"] #accountDialog{background:#11182a;color:#f4f7ff;border-color:#35508a}
+body[data-theme="nahlyildizlari"] #accountDialog .account-head,body[data-theme="nahlyildizlari"] #accountDialog .account-card,body[data-theme="nahlyildizlari"] #accountConflict,body[data-theme="saraygece"] #accountDialog .account-head,body[data-theme="saraygece"] #accountDialog .account-card,body[data-theme="saraygece"] #accountConflict{background:#17223d;color:#f4f7ff;border-color:#35508a}
+body[data-theme="nahlyildizlari"] #accountDialog button,body[data-theme="saraygece"] #accountDialog button{background:#223456;color:#f4f7ff;border-color:#4a6190}
+body[data-theme="nahlyildizlari"] #accountDialog input:not([type=checkbox]):not([type=radio]),body[data-theme="saraygece"] #accountDialog input:not([type=checkbox]):not([type=radio]){background:#11182a;color:#f4f7ff;border-color:#4a6190}
+body[data-theme="nahlyildizlari"] #accountDialog .account-muted,body[data-theme="saraygece"] #accountDialog .account-muted{color:#c7d6ff}
+body[data-theme="nahlyildizlari"] #accountStatus,body[data-theme="saraygece"] #accountStatus{background:#223456;color:#f4f7ff}
+body[data-theme="nahlyildizlari"] #accountStatus.error,body[data-theme="saraygece"] #accountStatus.error{background:#4b2531;color:#ffe1e1}
+body[data-theme="nahlyildizlari"] .homebar .account-home,body[data-theme="saraygece"] .homebar .account-home{background:#17223d;color:#f4f7ff;border-color:#4a6190}
 
 /* Keep account feedback readable on every dark palette, not only Nahl. */
 #accountDialog a{color:var(--ink,#17324a);text-decoration:underline;text-underline-offset:3px}

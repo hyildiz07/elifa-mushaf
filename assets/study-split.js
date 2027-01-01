@@ -517,14 +517,29 @@
   ui.repeat.addEventListener('click', () => {
     if (!contextMatches() || ui.results.hidden) return;
     SET.repOn=!SET.repOn;
+    const turnedOffCombine=!SET.repOn&&!!SET.cumu;
+    if(turnedOffCombine){
+      SET.cumu=false;
+      window.elifaSetPracticeMode?.('verse');
+    }
     if(typeof saveSet==='function')saveSet();
     if(typeof syncRep==='function')syncRep();
     if(typeof syncRep2==='function')syncRep2();
+    if(turnedOffCombine){
+      if(typeof syncCumu==='function')syncCumu();
+      if(typeof syncCumu2==='function')syncCumu2();
+      if(typeof queuePracticeModeChange==='function')queuePracticeModeChange('verse');
+    }
     renderLiveStatus();
   });
   ui.combine.addEventListener('click', () => {
     if (!contextMatches() || ui.results.hidden) return;
     SET.cumu=!SET.cumu;
+    if(SET.cumu){
+      SET.repOn=true;
+      if((Number(SET.rep)||0)<3)SET.rep=3;
+      if((Number(SET.combineRep)||0)<3)SET.combineRep=3;
+    }
     const mode=SET.cumu?'cumulative':'verse';
     window.elifaSetPracticeMode?.(mode);
     if(typeof saveSet==='function')saveSet();

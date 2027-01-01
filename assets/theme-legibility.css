@@ -27,7 +27,7 @@ body:is(
   [data-theme="kumbeji"],
   [data-theme="gulsehri"]
 ) .togetherHero{
-  background-image:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),var(--theme-hero)!important;
+  background:linear-gradient(135deg,var(--pbar1),var(--pbar2))!important;
 }
 
 body:is(
@@ -43,15 +43,15 @@ body:is(
   [data-theme="kumbeji"],
   [data-theme="gulsehri"]
 ) .tabbar{
-  background-image:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),var(--theme-tab)!important;
+  background:linear-gradient(180deg,var(--pbar1),var(--pbar2))!important;
 }
 
 body[data-theme="nahlyildizlari"][data-family="modern"] .tabbar .tabbtn{
   color:#F4F7FF!important;
 }
 
-/* In the dark Saray theme, the reading light must darken the word itself. */
-body[data-theme="saraygece"] #reader .flow .w.active{
+/* In the dark Saray theme, the reading light must darken the word itself, unless customized. */
+body[data-theme="saraygece"]:not(.custom-hi) #reader .flow .w.active{
   background:#F4D273!important;
   color:#0B1320!important;
   -webkit-text-fill-color:#0B1320!important;
@@ -59,7 +59,7 @@ body[data-theme="saraygece"] #reader .flow .w.active{
   box-shadow:0 0 0 2px #C99A35,0 0 0 5px rgba(244,210,115,.18)!important;
   animation:none!important;
 }
-body[data-theme="saraygece"] #reader .flow .w.active *{
+body[data-theme="saraygece"]:not(.custom-hi) #reader .flow .w.active *{
   color:#0B1320!important;
   -webkit-text-fill-color:#0B1320!important;
   text-shadow:none!important;
@@ -97,7 +97,7 @@ body[data-theme="saraygece"] #selbar .ss:disabled .lbl{
 }
 
 /* Nahl Yıldızları has the same light-on-light reading and selection conflict. */
-body[data-theme="nahlyildizlari"] #reader .flow .w.active{
+body[data-theme="nahlyildizlari"]:not(.custom-hi) #reader .flow .w.active{
   background:#DCE7FF!important;
   color:#101A32!important;
   -webkit-text-fill-color:#101A32!important;
@@ -105,11 +105,17 @@ body[data-theme="nahlyildizlari"] #reader .flow .w.active{
   box-shadow:0 0 0 2px #6387E0,0 0 0 5px rgba(99,135,224,.2)!important;
   animation:none!important;
 }
-body[data-theme="nahlyildizlari"] #reader .flow .w.active *{
+body[data-theme="nahlyildizlari"]:not(.custom-hi) #reader .flow .w.active *{
   color:#101A32!important;
   -webkit-text-fill-color:#101A32!important;
   text-shadow:none!important;
   opacity:1!important;
+}
+body.custom-hi #reader .flow .w.active{
+  background:var(--activebg)!important;
+  color:var(--activefg)!important;
+  -webkit-text-fill-color:var(--activefg)!important;
+  box-shadow:0 0 0 1px var(--activefg)!important;
 }
 body[data-theme="nahlyildizlari"] #selbar.seltop{
   background:linear-gradient(180deg,#1D2D54,#0B152E)!important;
