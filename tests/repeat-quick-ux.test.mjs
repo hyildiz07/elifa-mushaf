@@ -266,3 +266,31 @@ test('CSS includes high-specificity active rules for Tekrar and 1+2 across moder
     assert.ok(html.includes(pattern),`missing CSS rule: ${pattern}`);
   }
 });
+
+test('activating 1+2 or hitting 0 while paused clears stale countdown offset and appVer displays v379',()=>{
+  const h=harness({SET:{rep:5,combineRep:5,rangeRep:5,repOn:true,cumu:false},mode:'verse'});
+  const {c,nodes,repCount,repOnUI,cumuOnUI}=h;
+  c.runPlan(c.practicePlan({kind:'ayah',from:1,to:3},'verse'));
+  c.handleBoundary();c.handleBoundary();
+  assert.equal(c.pr,2);assert.equal(repCount(),3);
+  c.pausedAtMs=1500;
+  nodes.get('repMinus').onclick();assert.equal(repCount(),2);
+  nodes.get('repMinus').onclick();assert.equal(repCount(),1);
+
+  nodes.get('cumuTog').onclick();
+  assert.equal(c.playing,false);
+  assert.equal(c.pausedAtMs,null);
+  assert.equal(c.SET.cumu,true);
+  assert.equal(c.SET.repOn,true);
+  assert.equal(repCount(),3,'stale paused pr must not keep #repN stuck at 1');
+  assert.equal(repOnUI(),true);
+  assert.equal(cumuOnUI(),true);
+
+  nodes.get('repMinus').onclick();assert.equal(repCount(),2);
+  nodes.get('repMinus').onclick();assert.equal(repCount(),1);
+  nodes.get('repMinus').onclick();assert.equal(repCount(),0);
+  assert.equal(repOnUI(),false);assert.equal(cumuOnUI(),false);
+  nodes.get('repPlus').onclick();assert.equal(repCount(),1);assert.equal(repOnUI(),true);
+
+  assert.ok(html.includes('<span id="appVer">v379</span>'));
+});

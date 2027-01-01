@@ -11,7 +11,7 @@
    · version.json / duyuru.json / manual-*.json → her zaman ağ öncelikli.
    · Yönlendirilmiş (redirected) navigasyon yanıtı önbelleğe yazılmaz.
    ═══════════════════════════════════════════════════════════════ */
-const VERSION = 'elifa-mushaf-v378-repeat-ux';
+const VERSION = 'elifa-mushaf-v379-repeat-ux';
 const CACHE   = VERSION;
 
 const CORE = [
